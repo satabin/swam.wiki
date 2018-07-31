@@ -1,3 +1,3 @@
 # Swam Dev Wiki
 
- - [Instance interface](Interface)
+ - [Interact with WebAssembly modules](Interface)
