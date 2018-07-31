@@ -8,26 +8,26 @@ All elements that may be exposed by Scala code to WebAssembly instances and from
 
 ```scala
 // type F encapsulates the effect
-sealed trait Interface[F[_]] {
-  def tpe: Type
+sealed trait Interface[F[_], T <: Type] {
+  def tpe: T
 }
 
-trait Function[F[_]] extends Interface[F] {
+trait Function[F[_]] extends Interface[F, FuncType] {
   // interface of `invoke` must match the declared `tpe`
   def invoke(parameters: Vector[Value]): F[Option[Value]]
 }
 
-trait Global[F[_]] extends Interface[F] {
+trait Global[F[_]] extends Interface[F, GlobalType] {
   def get: Value
   def set(v: Value): F[Unit]
 }
 
-trait Table[F[_]] extends Interface[F] {
+trait Table[F[_]] extends Interface[F, TableType] {
   def apply(idx: Int): F[Function[F]]
   def update(idx: Int, f: Function[F]): F[Unit]
 }
 
-trait Memory[F[_]] extends Interface[F] {
+trait Memory[F[_]] extends Interface[F, MemType] {
   def size: Int
   def grow(by: Int): F[Boolean]
   def readByte(offset: Int): F[Byte]
