@@ -8,7 +8,7 @@ All elements that may be exposed by Scala code to WebAssembly instances and from
 
 ```scala
 // type F encapsulates the effect
-sealed trait Interface[F[_], T <: Type] {
+sealed trait Interface[F[_], +T <: Type] {
   def tpe: T
 }
 
