@@ -39,3 +39,5 @@ trait Memory[F[_]] extends Interface[F, MemType] {
 Swam has its own specializations of these elements for the instances it manages, and it is possible for everyone to implement them in Scala to provide them to new instances. They define the minimum feature required by Swam to work properly.
 
 The interfaces above are a bit simplified, as they do not mention de Typeclass instances required for `F`. Typical value for `F` is [`IO`](https://typelevel.org/cats-effect/api/cats/effect/IO.html).
+
+The base `Interface` trait is sealed to ensure that all instances are of one of the 4 subtypes. The Swam code only checks for these 4 types and assumes specializations behave correctly.
